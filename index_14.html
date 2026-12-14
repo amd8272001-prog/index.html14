@@ -1,0 +1,2781 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopVerse India — Complete E-Commerce Store</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #f97316;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #283548;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --accent: #fb923c;
+      --success: #22c55e;
+      --danger: #f87171;
+      --warning: #fbbf24;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.25s, color 0.25s;
+      padding-bottom: 72px;
+      line-height: 1.45;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Top Announcement & Flash Bar */
+    .top-bar {
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 12px;
+      padding: 7px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top-bar strong { color: #fbbf24; }
+    .top-links { display: flex; gap: 12px; align-items: center; }
+    .top-links button {
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .top-links button:hover { color: #fff; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .nav-main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .brand span { color: var(--text); }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 210px;
+      max-width: 480px;
+      position: relative;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-wrap input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+    .search-wrap .s-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+      transition: 0.2s;
+    }
+    .icon-btn:hover { border-color: var(--primary); }
+    .icon-btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .badge-count {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Secondary Nav Strip */
+    .sub-nav {
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      padding: 8px 16px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .sub-nav::-webkit-scrollbar { display: none; }
+    .sub-nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .sub-nav button {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .sub-nav button:hover, .sub-nav button.active {
+      color: var(--primary);
+    }
+
+    /* Container & Views */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Cards & Common UI */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { font-size: 19px; font-weight: 800; }
+
+    .btn {
+      border: none;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+    /* Hero & Flash Sale */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hero h1 { font-size: clamp(22px, 4vw, 34px); margin-bottom: 8px; line-height: 1.2; }
+    .hero p { font-size: 14px; opacity: 0.92; max-width: 540px; margin-bottom: 14px; }
+    .timer-box {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 14px 18px;
+      border-radius: 14px;
+      text-align: center;
+    }
+    .timer-box small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; color: #fde047; font-weight: 700; }
+    .timer-digits { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* Category Chips */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .cat-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .cat-card .c-ico { font-size: 28px; margin-bottom: 6px; }
+    .cat-card .c-name { font-size: 13px; font-weight: 700; }
+
+    /* Product Grid & Cards */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .p-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+      position: relative;
+    }
+    .p-card:hover { transform: translateY(-3px); }
+    .p-media {
+      height: 175px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .p-media img { width: 100%; height: 100%; object-fit: cover; }
+    .p-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--success);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .p-ribbon {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      background: #0f172a;
+      color: #fbbf24;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .wish-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.9);
+      color: #ef4444;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .p-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .p-cat { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .p-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 4px 0 6px;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+    .p-title:hover { color: var(--primary); }
+    .p-meta { font-size: 12px; color: var(--warning); font-weight: 600; margin-bottom: 8px; }
+    .p-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: auto;
+      margin-bottom: 10px;
+    }
+    .p-price { font-size: 18px; font-weight: 800; }
+    .p-mrp { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+    .p-btns { display: flex; gap: 6px; }
+    .p-btns .btn { flex: 1; padding: 8px 6px; font-size: 12px; }
+
+    /* Filters Bar */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .filter-bar select, .filter-bar input {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    /* Product Details Layout */
+    .pd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .pd-img-box {
+      height: 310px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .pd-img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    /* Cart & Checkout Two-Column */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 820px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .qty-ctrl button {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .bill-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 800;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    /* Payment Options */
+    .pay-option {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .pay-option.selected {
+      border-color: var(--primary);
+      background: rgba(37, 99, 235, 0.06);
+    }
+    .pay-details {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: none;
+    }
+    .pay-option.selected .pay-details { display: block; }
+
+    /* Order Tracking Timeline */
+    .track-steps {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .t-step {
+      flex: 1;
+      min-width: 110px;
+      text-align: center;
+      padding: 10px 6px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .t-step.done {
+      background: rgba(22, 163, 74, 0.14);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    /* Admin Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .kpi-card small { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .kpi-card h3 { font-size: 22px; font-weight: 800; margin-top: 4px; }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 16px;
+      padding-bottom: 4px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill-green { background: rgba(22, 163, 74, 0.15); color: var(--success); }
+    .pill-orange { background: rgba(249, 115, 22, 0.15); color: var(--accent); }
+    .pill-red { background: rgba(220, 38, 38, 0.15); color: var(--danger); }
+    .pill-blue { background: rgba(37, 99, 235, 0.15); color: var(--primary); }
+
+    /* Bar Chart for Reports */
+    .bar-row { margin-bottom: 10px; }
+    .bar-track {
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+
+    /* Notifications Drawer */
+    .notif-pop {
+      position: fixed;
+      top: 64px;
+      right: 16px;
+      width: 320px;
+      max-width: calc(100vw - 32px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      z-index: 250;
+      display: none;
+      padding: 14px;
+    }
+    .notif-pop.open { display: block; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(40px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 400;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+      padding: 28px 16px;
+    }
+    .footer-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .footer-grid h4 { font-size: 14px; margin-bottom: 10px; }
+    .footer-grid button {
+      display: block;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .footer-grid button:hover { color: var(--primary); }
+
+    /* Mobile Bottom Bar */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: none;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 150;
+    }
+    .mobile-bar button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .mobile-bar button.active { color: var(--primary); }
+    @media (max-width: 680px) {
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div>🔥 Use Coupon <strong>FIRST10</strong> for 10% OFF &bull; Free Delivery above ₹499</div>
+    <div class="top-links">
+      <button onclick="switchView('track')">Track Order</button>
+      <button onclick="openInfoTab('support')">Help &amp; Support</button>
+      <button onclick="switchView('admin')" style="color:#fbbf24;font-weight:700;">⚙️ Admin Panel</button>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="nav-main">
+      <div class="brand" onclick="switchView('home')" id="brandLogo">🛍️ <span>ShopVerse</span></div>
+
+      <div class="search-wrap">
+        <span class="s-icon">🔍</span>
+        <input type="text" id="globalSearch" placeholder="Search electronics, shoes, fashion..." oninput="handleSearchInput()" />
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle Dark/Light Mode">🌙</button>
+        <button class="icon-btn" onclick="toggleNotif()" title="Notifications">🔔 <span class="badge-count" id="notifCount">2</span></button>
+        <button class="icon-btn" onclick="switchView('wishlist')">❤️ <span class="badge-count" id="wishCount">0</span></button>
+        <button class="icon-btn primary" onclick="switchView('cart')">🛒 Cart <span class="badge-count" id="cartCount">0</span></button>
+        <button class="icon-btn" onclick="handleAccountNav()" id="userNavBtn">👤 Login</button>
+      </div>
+    </div>
+
+    <div class="sub-nav">
+      <div class="sub-nav-inner">
+        <button onclick="switchView('home')" id="nav-home" class="active">Home</button>
+        <button onclick="openShopWithFilter('All')" id="nav-shop">Shop All</button>
+        <button onclick="openShopWithFilter('Electronics')">Electronics</button>
+        <button onclick="openShopWithFilter('Fashion')">Fashion</button>
+        <button onclick="openShopWithFilter('Shoes')">Shoes</button>
+        <button onclick="openShopWithFilter('Accessories')">Accessories</button>
+        <button onclick="openShopWithFilter('Digital')">Digital Packs</button>
+        <button onclick="switchView('track')" id="nav-track">Track Order</button>
+        <button onclick="openInfoTab('about')" id="nav-info">About &amp; Policies</button>
+        <button onclick="switchView('admin')" id="nav-admin" style="color:var(--accent);">Admin Dashboard</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notifications Dropdown -->
+  <div class="notif-pop" id="notifPop">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong>Notifications</strong>
+      <button class="btn btn-outline btn-sm" onclick="markAllNotifsRead()">Clear</button>
+    </div>
+    <div id="notifList" style="font-size:13px;max-height:260px;overflow-y:auto;"></div>
+  </div>
+
+  <main class="container">
+
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div>
+          <h1 id="heroHeading">Mega Deals &amp; Trending Styles</h1>
+          <p id="heroDesc">Shop Electronics, Fashion, Shoes &amp; Digital Bundles with instant UPI, Cards, Net Banking, Cash on Delivery &amp; easy 7-day returns.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="openShopWithFilter('All')">Shop Now →</button>
+            <button class="btn" style="background:rgba(255,255,255,0.2);color:#fff;" onclick="switchView('track')">Track Your Order</button>
+          </div>
+        </div>
+        <div class="timer-box">
+          <small>⚡ Flash Sale Ends In</small>
+          <div class="timer-digits" id="flashTimer">05:42:19</div>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="section-head">
+        <h2>Shop by Category</h2>
+        <button class="btn btn-outline btn-sm" onclick="openShopWithFilter('All')">View All</button>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card" onclick="openShopWithFilter('Electronics')"><div class="c-ico">🎧</div><div class="c-name">Electronics</div></div>
+        <div class="cat-card" onclick="openShopWithFilter('Fashion')"><div class="c-ico">👕</div><div class="c-name">Fashion</div></div>
+        <div class="cat-card" onclick="openShopWithFilter('Shoes')"><div class="c-ico">👟</div><div class="c-name">Shoes</div></div>
+        <div class="cat-card" onclick="openShopWithFilter('Accessories')"><div class="c-ico">⌚</div><div class="c-name">Accessories</div></div>
+        <div class="cat-card" onclick="openShopWithFilter('Digital')"><div class="c-ico">🎬</div><div class="c-name">Digital</div></div>
+      </div>
+
+      <!-- Flash Sales -->
+      <div class="section-head">
+        <h2>⚡ Flash Sale Deals</h2>
+        <button class="btn btn-outline btn-sm" onclick="openShopWithTag('Flash Sale')">See All Deals</button>
+      </div>
+      <div class="prod-grid" id="homeFlashGrid" style="margin-bottom:24px;"></div>
+
+      <!-- Best Sellers -->
+      <div class="section-head">
+        <h2>🔥 Best Sellers</h2>
+        <button class="btn btn-outline btn-sm" onclick="openShopWithTag('Best Seller')">View All</button>
+      </div>
+      <div class="prod-grid" id="homeBestGrid" style="margin-bottom:24px;"></div>
+
+      <!-- New Arrivals -->
+      <div class="section-head">
+        <h2>✨ New Arrivals</h2>
+        <button class="btn btn-outline btn-sm" onclick="openShopWithTag('New Arrival')">View All</button>
+      </div>
+      <div class="prod-grid" id="homeNewGrid" style="margin-bottom:24px;"></div>
+
+      <!-- Recently Viewed -->
+      <div id="recentSection" style="display:none;">
+        <div class="section-head">
+          <h2>👀 Recently Viewed Products</h2>
+        </div>
+        <div class="prod-grid" id="homeRecentGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. SHOP / LISTING VIEW ==================== -->
+    <section id="view-shop" class="view">
+      <div class="panel">
+        <div class="section-head">
+          <h2 id="shopTitle">All Products</h2>
+          <span id="shopResultCount" style="font-size:13px;color:var(--muted);"></span>
+        </div>
+
+        <div class="filter-bar">
+          <select id="filterCat" onchange="renderShop()">
+            <option value="All">Category: All</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Digital">Digital</option>
+          </select>
+
+          <select id="filterPrice" onchange="renderShop()">
+            <option value="all">Price: Any</option>
+            <option value="under500">Under ₹500</option>
+            <option value="500to1500">₹500 – ₹1,500</option>
+            <option value="above1500">Above ₹1,500</option>
+          </select>
+
+          <select id="filterTag" onchange="renderShop()">
+            <option value="All">Collection: All</option>
+            <option value="Flash Sale">⚡ Flash Sale</option>
+            <option value="Best Seller">🔥 Best Seller</option>
+            <option value="New Arrival">✨ New Arrival</option>
+          </select>
+
+          <select id="sortOrder" onchange="renderShop()">
+            <option value="featured">Sort: Featured</option>
+            <option value="lowHigh">Price: Low to High</option>
+            <option value="highLow">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+
+          <label style="font-size:13px;display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" id="filterStock" onchange="renderShop()" /> In Stock Only
+          </label>
+        </div>
+
+        <div class="prod-grid" id="shopGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PRODUCT DETAILS VIEW ==================== -->
+    <section id="view-product" class="view">
+      <button class="btn btn-outline btn-sm" onclick="switchView('shop')" style="margin-bottom:12px;">← Back to Shop</button>
+      <div class="panel" id="productDetailContainer"></div>
+
+      <!-- Reviews & Ratings -->
+      <div class="panel">
+        <div class="section-head">
+          <h2>⭐ Customer Reviews &amp; Ratings</h2>
+        </div>
+        <div id="productReviewsList" style="margin-bottom:16px;"></div>
+
+        <div style="border-top:1px solid var(--border);padding-top:14px;">
+          <h4 style="font-size:14px;margin-bottom:10px;">Write a Review</h4>
+          <div class="form-grid">
+            <div class="field">
+              <label>Your Name</label>
+              <input type="text" id="revName" placeholder="Enter your name" />
+            </div>
+            <div class="field">
+              <label>Rating</label>
+              <select id="revRating">
+                <option value="5">5 ★ — Excellent</option>
+                <option value="4">4 ★ — Very Good</option>
+                <option value="3">3 ★ — Average</option>
+                <option value="2">2 ★ — Poor</option>
+                <option value="1">1 ★ — Terrible</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Review Comment</label>
+            <textarea id="revComment" rows="2" placeholder="Share product quality, delivery experience..."></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="submitReview()">Submit Review</button>
+        </div>
+      </div>
+
+      <!-- Related Products -->
+      <div class="section-head">
+        <h2>Related Products</h2>
+      </div>
+      <div class="prod-grid" id="relatedGrid"></div>
+    </section>
+
+    <!-- ==================== 4. WISHLIST VIEW ==================== -->
+    <section id="view-wishlist" class="view">
+      <div class="panel">
+        <div class="section-head">
+          <h2>❤️ My Wishlist</h2>
+        </div>
+        <div class="prod-grid" id="wishlistGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SHOPPING CART VIEW ==================== -->
+    <section id="view-cart" class="view">
+      <div class="two-col">
+        <div class="panel">
+          <div class="section-head">
+            <h2>🛒 Shopping Cart</h2>
+            <button class="btn btn-outline btn-sm" onclick="switchView('shop')">+ Add More Items</button>
+          </div>
+          <div id="cartItemsList"></div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom:12px;">Price &amp; Tax Breakdown</h3>
+
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <input type="text" id="cartCouponInput" placeholder="Coupon Code (FIRST10)" style="flex:1;padding:9px 12px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);text-transform:uppercase;" />
+            <button class="btn btn-primary" onclick="applyCartCoupon()">Apply</button>
+          </div>
+          <div id="availableCouponsHint" style="font-size:12px;color:var(--muted);margin-bottom:12px;"></div>
+
+          <div class="bill-row"><span>Item Total</span><span id="cSubtotal">₹0</span></div>
+          <div class="bill-row"><span>Coupon Discount</span><span id="cDiscount" style="color:var(--success);">-₹0</span></div>
+          <div class="bill-row"><span>Delivery Charges</span><span id="cDelivery">₹0</span></div>
+          <div class="bill-row"><span>GST (<span id="cGstRate">18</span>% Included/Added)</span><span id="cGst">₹0</span></div>
+          <div class="bill-total"><span>Final Bill</span><span id="cGrandTotal">₹0</span></div>
+
+          <button class="btn btn-primary" style="width:100%;margin-top:14px;padding:12px;" onclick="proceedToCheckout()">Proceed to Checkout →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CHECKOUT & PAYMENT VIEW ==================== -->
+    <section id="view-checkout" class="view">
+      <div class="two-col">
+        <div>
+          <!-- Delivery Address -->
+          <div class="panel">
+            <h3 style="margin-bottom:12px;">1. Delivery Address</h3>
+            <div id="savedAddressSelector" style="margin-bottom:12px;"></div>
+            <div class="form-grid">
+              <div class="field"><label>Full Name *</label><input type="text" id="chkName" placeholder="Recipient Name" /></div>
+              <div class="field"><label>Mobile Number *</label><input type="tel" id="chkPhone" placeholder="10-digit mobile" /></div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label>City *</label><input type="text" id="chkCity" placeholder="City / District" /></div>
+              <div class="field"><label>Pincode *</label><input type="text" id="chkPincode" placeholder="6-digit Pincode" /></div>
+            </div>
+            <div class="field"><label>House No, Street, Area *</label><textarea id="chkStreet" rows="2" placeholder="Complete delivery address"></textarea></div>
+          </div>
+
+          <!-- Payment Gateway Options -->
+          <div class="panel">
+            <h3 style="margin-bottom:12px;">2. Select Payment Method</h3>
+
+            <div class="pay-option selected" id="payOpt-UPI" onclick="selectPayment('UPI')">
+              <strong>📱 UPI (Google Pay / PhonePe / Paytm / BHIM)</strong>
+              <p style="font-size:12px;color:var(--muted);">Instant payment via UPI ID or UPI App</p>
+              <div class="pay-details">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="triggerUpiApp('Google Pay')">Google Pay</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="triggerUpiApp('PhonePe')">PhonePe</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="triggerUpiApp('Paytm')">Paytm</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="triggerUpiApp('UPI')">⚡ Open UPI App</button>
+                </div>
+                <p style="font-size:12px;margin-bottom:6px;">Store UPI ID: <strong id="displayUpiId">shopverse@upi</strong></p>
+                <input type="text" id="upiRefInput" placeholder="Enter 12-digit UPI Ref / UTR (Optional)" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;" />
+              </div>
+            </div>
+
+            <div class="pay-option" id="payOpt-Card" onclick="selectPayment('Card')">
+              <strong>💳 Credit / Debit Card</strong>
+              <p style="font-size:12px;color:var(--muted);">Visa, Mastercard, RuPay</p>
+              <div class="pay-details">
+                <div class="field"><label>Card Number</label><input type="text" id="cardNum" maxlength="19" placeholder="XXXX XXXX XXXX XXXX" /></div>
+                <div class="form-grid">
+                  <div class="field"><label>Expiry (MM/YY)</label><input type="text" id="cardExp" maxlength="5" placeholder="08/29" /></div>
+                  <div class="field"><label>CVV</label><input type="password" id="cardCvv" maxlength="3" placeholder="***" /></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pay-option" id="payOpt-NetBanking" onclick="selectPayment('NetBanking')">
+              <strong>🏦 Net Banking</strong>
+              <p style="font-size:12px;color:var(--muted);">All major Indian banks supported</p>
+              <div class="pay-details">
+                <select id="bankSelect" style="width:100%;padding:9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);">
+                  <option value="State Bank of India">State Bank of India (SBI)</option>
+                  <option value="HDFC Bank">HDFC Bank</option>
+                  <option value="ICICI Bank">ICICI Bank</option>
+                  <option value="Axis Bank">Axis Bank</option>
+                  <option value="Punjab National Bank">Punjab National Bank</option>
+                  <option value="India Post Payments Bank">India Post Payments Bank</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pay-option" id="payOpt-COD" onclick="selectPayment('COD')">
+              <strong>💵 Cash on Delivery (COD)</strong>
+              <p style="font-size:12px;color:var(--muted);">Pay in cash or UPI when your parcel arrives</p>
+              <div class="pay-details">
+                <p style="font-size:12px;color:var(--success);">✅ Eligible for Cash on Delivery at your pincode.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Bill Summary -->
+        <div class="panel" style="height:fit-content;">
+          <h3 style="margin-bottom:12px;">Final Order Summary</h3>
+          <div id="chkItemsPreview" style="font-size:13px;margin-bottom:12px;"></div>
+          <div class="bill-row"><span>Subtotal</span><span id="chkSub">₹0</span></div>
+          <div class="bill-row"><span>Discount</span><span id="chkDisc" style="color:var(--success);">-₹0</span></div>
+          <div class="bill-row"><span>Delivery</span><span id="chkDel">₹0</span></div>
+          <div class="bill-row"><span>GST</span><span id="chkGst">₹0</span></div>
+          <div class="bill-total"><span>Total Payable</span><span id="chkTotal">₹0</span></div>
+
+          <button class="btn btn-success" style="width:100%;margin-top:14px;padding:13px;font-size:15px;" onclick="placeOrder()">✅ Place Order Now</button>
+          <button class="btn btn-outline" style="width:100%;margin-top:8px;" onclick="sendOrderToWhatsApp()">💬 Send Order via WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. LOGIN / SIGNUP VIEW ==================== -->
+    <section id="view-auth" class="view">
+      <div class="panel" style="max-width:460px;margin:10px auto;">
+        <div class="tab-bar">
+          <button class="tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">Login</button>
+          <button class="tab-btn" id="tabSignupBtn" onclick="switchAuthTab('signup')">Create Account</button>
+        </div>
+
+        <div id="loginFormBox">
+          <h3 style="margin-bottom:12px;">Welcome Back</h3>
+          <div class="field"><label>Email or Mobile</label><input type="text" id="loginId" value="demo@shop.in" /></div>
+          <div class="field"><label>Password</label><input type="password" id="loginPass" value="123456" /></div>
+          <button class="btn btn-primary" style="width:100%;" onclick="handleLogin()">Login</button>
+          <p style="font-size:12px;color:var(--muted);margin-top:10px;">Demo Account pre-filled: <strong>demo@shop.in</strong> / <strong>123456</strong></p>
+        </div>
+
+        <div id="signupFormBox" style="display:none;">
+          <h3 style="margin-bottom:12px;">New Customer Signup</h3>
+          <div class="field"><label>Full Name *</label><input type="text" id="regName" placeholder="Your full name" /></div>
+          <div class="field"><label>Email *</label><input type="email" id="regEmail" placeholder="you@example.com" /></div>
+          <div class="field"><label>Mobile Number *</label><input type="tel" id="regPhone" placeholder="10-digit number" /></div>
+          <div class="field"><label>Create Password *</label><input type="password" id="regPass" placeholder="Min 6 characters" /></div>
+          <button class="btn btn-primary" style="width:100%;" onclick="handleSignup()">Create Account</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. MY ACCOUNT VIEW ==================== -->
+    <section id="view-account" class="view">
+      <div class="panel">
+        <div class="section-head">
+          <h2 id="accWelcome">My Account</h2>
+          <button class="btn btn-danger btn-sm" onclick="handleLogout()">Logout</button>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchAccountTab('orders', this)">📦 My Orders</button>
+          <button class="tab-btn" onclick="switchAccountTab('addresses', this)">📍 Address Management</button>
+          <button class="tab-btn" onclick="switchAccountTab('profile', this)">👤 Profile Details</button>
+        </div>
+
+        <div id="accTab-orders"></div>
+        <div id="accTab-addresses" style="display:none;"></div>
+        <div id="accTab-profile" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. TRACK ORDER VIEW ==================== -->
+    <section id="view-track" class="view">
+      <div class="panel" style="max-width:740px;margin:0 auto;">
+        <h2 style="margin-bottom:10px;">🚚 Track Your Order</h2>
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <input type="text" id="trackInput" placeholder="Enter Order ID (e.g. ORD-2026-1001)" style="flex:1;padding:10px 12px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);" />
+          <button class="btn btn-primary" onclick="renderTracking()">Track</button>
+        </div>
+        <div id="trackResult"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. INFO / LEGAL / SUPPORT VIEW ==================== -->
+    <section id="view-info" class="view">
+      <div class="panel">
+        <div class="tab-bar">
+          <button class="tab-btn active" id="infoBtn-about" onclick="openInfoTab('about')">About Us</button>
+          <button class="tab-btn" id="infoBtn-support" onclick="openInfoTab('support')">Help, Support &amp; Returns</button>
+          <button class="tab-btn" id="infoBtn-privacy" onclick="openInfoTab('privacy')">Privacy Policy</button>
+          <button class="tab-btn" id="infoBtn-terms" onclick="openInfoTab('terms')">Terms &amp; Conditions</button>
+        </div>
+        <div id="infoContent"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 11. ADMIN DASHBOARD VIEW ==================== -->
+    <section id="view-admin" class="view">
+      <!-- Admin PIN Lock -->
+      <div id="adminLockBox" class="panel" style="max-width:420px;margin:20px auto;text-align:center;">
+        <h2 style="margin-bottom:8px;">🔐 Owner Admin Dashboard</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Enter Owner PIN to manage products, orders, inventory &amp; reports. (Default PIN: <strong>1234</strong>)</p>
+        <input type="password" id="adminPinInput" placeholder="Enter PIN" style="width:100%;padding:10px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);text-align:center;font-size:18px;margin-bottom:12px;" />
+        <button class="btn btn-primary" style="width:100%;" onclick="unlockAdmin()">Unlock Dashboard</button>
+      </div>
+
+      <!-- Admin Content -->
+      <div id="adminDashboardContent" style="display:none;">
+        <div class="section-head">
+          <h2>📊 Admin Dashboard</h2>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-success btn-sm" onclick="exportSalesCSV()">⬇ Export Sales CSV</button>
+            <button class="btn btn-outline btn-sm" onclick="lockAdmin()">Lock Admin</button>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid" id="adminKpis"></div>
+
+        <!-- Admin Tabs -->
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchAdminTab('products', this)">Products &amp; Inventory</button>
+          <button class="tab-btn" onclick="switchAdminTab('orders', this)">Manage Orders &amp; Payments</button>
+          <button class="tab-btn" onclick="switchAdminTab('customers', this)">Customers</button>
+          <button class="tab-btn" onclick="switchAdminTab('discounts', this)">Discounts &amp; Coupons</button>
+          <button class="tab-btn" onclick="switchAdminTab('reports', this)">Sales Reports</button>
+          <button class="tab-btn" onclick="switchAdminTab('settings', this)">Store &amp; Gateway Settings</button>
+        </div>
+
+        <div id="adminTab-products"></div>
+        <div id="adminTab-orders" style="display:none;"></div>
+        <div id="adminTab-customers" style="display:none;"></div>
+        <div id="adminTab-discounts" style="display:none;"></div>
+        <div id="adminTab-reports" style="display:none;"></div>
+        <div id="adminTab-settings" style="display:none;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4 id="footerBrand">ShopVerse India</h4>
+        <p style="font-size:12px;color:var(--muted);">Complete Online Shopping Store with UPI, Cards, Net Banking, COD &amp; Instant Order Tracking.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <button onclick="switchView('home')">Home</button>
+        <button onclick="openShopWithFilter('All')">Shop</button>
+        <button onclick="switchView('wishlist')">Wishlist</button>
+        <button onclick="switchView('cart')">Cart &amp; Checkout</button>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <button onclick="handleAccountNav()">My Account</button>
+        <button onclick="switchView('track')">Track Order</button>
+        <button onclick="openInfoTab('support')">Return &amp; Refund System</button>
+        <button onclick="openInfoTab('support')">Contact Us</button>
+      </div>
+      <div>
+        <h4>Policies &amp; Admin</h4>
+        <button onclick="openInfoTab('about')">About Us</button>
+        <button onclick="openInfoTab('privacy')">Privacy Policy</button>
+        <button onclick="openInfoTab('terms')">Terms &amp; Conditions</button>
+        <button onclick="switchView('admin')">Admin Dashboard</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bar">
+    <button onclick="switchView('home')" id="m-home" class="active"><span>🏠</span>Home</button>
+    <button onclick="openShopWithFilter('All')" id="m-shop"><span>🛍️</span>Shop</button>
+    <button onclick="switchView('cart')" id="m-cart"><span>🛒</span>Cart</button>
+    <button onclick="switchView('track')" id="m-track"><span>🚚</span>Track</button>
+    <button onclick="handleAccountNav()" id="m-account"><span>👤</span>Account</button>
+  </nav>
+
+  <div class="toast" id="toast">Message</div>
+
+  <script>
+    /* =========================================================================
+       1. INITIAL DATA & LOCALSTORAGE STATE
+       ========================================================================= */
+    const DEFAULT_CONFIG = {
+      storeName: "ShopVerse",
+      whatsapp: "919876543210",
+      upiId: "shopverse@upi",
+      razorpayKey: "",
+      gstPercent: 18,
+      freeDeliveryAbove: 499,
+      deliveryCharge: 49,
+      adminPin: "1234"
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 101,
+        name: "AeroPods Pro ANC Wireless Earbuds",
+        category: "Electronics",
+        price: 1299,
+        mrp: 2999,
+        stock: 24,
+        rating: 4.7,
+        reviewsCount: 142,
+        badge: "Flash Sale",
+        description: "Active Noise Cancellation up to 32dB, 40 hours total playback, quad-mic ENC calling, Type-C fast charge & IPX5 sweat resistance.",
+        image: "",
+        icon: "🎧",
+        bg: "#dbeafe"
+      },
+      {
+        id: 102,
+        name: "ChronoFit AMOLED Calling Smart Watch",
+        category: "Accessories",
+        price: 1799,
+        mrp: 4499,
+        stock: 15,
+        rating: 4.6,
+        reviewsCount: 98,
+        badge: "Best Seller",
+        description: "1.96-inch HD AMOLED Always-On Display, Bluetooth 5.3 calling, SpO2 & heart rate tracking, 100+ sports modes, 7-day battery.",
+        image: "",
+        icon: "⌚",
+        bg: "#ffedd5"
+      },
+      {
+        id: 103,
+        name: "Velocity Air Cushion Running Shoes",
+        category: "Shoes",
+        price: 1149,
+        mrp: 2499,
+        stock: 18,
+        rating: 4.5,
+        reviewsCount: 76,
+        badge: "Best Seller",
+        description: "Ultra-lightweight breathable mesh upper with memory foam insole and high-grip EVA sole for running, gym & daily wear.",
+        image: "",
+        icon: "👟",
+        bg: "#dcfce7"
+      },
+      {
+        id: 104,
+        name: "Urban Oversized Cotton Street Hoodie",
+        category: "Fashion",
+        price: 799,
+        mrp: 1699,
+        stock: 30,
+        rating: 4.8,
+        reviewsCount: 210,
+        badge: "New Arrival",
+        description: "340 GSM bio-washed 100% combed cotton fleece hoodie with drop-shoulder relaxed fit and kangaroo pocket.",
+        image: "",
+        icon: "🧥",
+        bg: "#f3e8ff"
+      },
+      {
+        id: 105,
+        name: "ProCreator Reels & LUTs Mega Editing Pack",
+        category: "Digital",
+        price: 149,
+        mrp: 699,
+        stock: 999,
+        rating: 4.9,
+        reviewsCount: 315,
+        badge: "Flash Sale",
+        description: "Instant download bundle: 120+ cinematic LUTs, smooth transitions, sound effects & viral templates for CapCut, VN & Premiere.",
+        image: "",
+        icon: "🎬",
+        bg: "#fef9c3"
+      },
+      {
+        id: 106,
+        name: "MagCharge 10000mAh 22.5W Fast Power Bank",
+        category: "Electronics",
+        price: 999,
+        mrp: 2199,
+        stock: 12,
+        rating: 4.5,
+        reviewsCount: 84,
+        badge: "New Arrival",
+        description: "Pocket-sized 22.5W PD + QC 3.0 fast charging power bank with LED battery indicator and dual USB-C/USB-A outputs.",
+        image: "",
+        icon: "🔋",
+        bg: "#e0e7ff"
+      },
+      {
+        id: 107,
+        name: "Classic High-Top Canvas Sneakers",
+        category: "Shoes",
+        price: 699,
+        mrp: 1499,
+        stock: 4,
+        rating: 4.4,
+        reviewsCount: 53,
+        badge: "Flash Sale",
+        description: "Timeless monochrome high-top sneakers with cushioned footbed and vulcanized anti-slip rubber outsole.",
+        image: "",
+        icon: "🥾",
+        bg: "#fce7f3"
+      },
+      {
+        id: 108,
+        name: "Slim Anti-Theft Laptop & College Backpack",
+        category: "Fashion",
+        price: 649,
+        mrp: 1599,
+        stock: 22,
+        rating: 4.6,
+        reviewsCount: 119,
+        badge: "Best Seller",
+        description: "Water-resistant 28L backpack with padded 15.6-inch laptop compartment, external USB charging port & hidden back pocket.",
+        image: "",
+        icon: "🎒",
+        bg: "#ccfbf1"
+      }
+    ];
+
+    const DEFAULT_USERS = [
+      {
+        id: "U-1",
+        name: "Aarav Sharma",
+        email: "demo@shop.in",
+        phone: "9876543210",
+        password: "123456",
+        addresses: [
+          { id: "A-1", name: "Aarav Sharma", phone: "9876543210", city: "Lucknow", pincode: "226001", street: "42 Gomti Nagar Extension, Sector 4" }
+        ]
+      }
+    ];
+
+    const DEFAULT_ORDERS = [
+      {
+        id: "ORD-2026-1001",
+        userId: "U-1",
+        customerName: "Aarav Sharma",
+        customerPhone: "9876543210",
+        address: "42 Gomti Nagar Extension, Sector 4, Lucknow - 226001",
+        items: [{ id: 101, name: "AeroPods Pro ANC Wireless Earbuds", price: 1299, qty: 1 }],
+        subtotal: 1299,
+        discount: 130,
+        couponCode: "FIRST10",
+        gst: 210,
+        delivery: 0,
+        total: 1379,
+        paymentMethod: "UPI (Google Pay)",
+        paymentStatus: "Paid",
+        orderStatus: "Shipped",
+        returnReason: "",
+        createdAt: "2026-12-12 14:30"
+      }
+    ];
+
+    const DEFAULT_COUPONS = [
+      { code: "FIRST10", type: "percent", value: 10, minOrder: 299, active: true },
+      { code: "FLAT150", type: "flat", value: 150, minOrder: 999, active: true }
+    ];
+
+    const DEFAULT_REVIEWS = {
+      101: [
+        { user: "Rohan Verma", rating: 5, comment: "Bass aur ANC dono kamaal ke hain is price mein!", date: "2026-12-10" },
+        { user: "Priya Singh", rating: 4, comment: "Battery backup easily 3-4 din chal jata hai.", date: "2026-12-11" }
+      ],
+      103: [
+        { user: "Karan Mehta", rating: 5, comment: "Very comfortable cushioning for daily running.", date: "2026-12-09" }
+      ]
+    };
+
+    const DEFAULT_NOTIFS = [
+      { id: 1, title: "⚡ Flash Sale Live!", text: "Grab up to 65% OFF on Electronics & Shoes before timer ends.", time: "Just now", read: false },
+      { id: 2, title: "🎉 Welcome Offer", text: "Apply code FIRST10 at checkout for instant 10% discount.", time: "1h ago", read: false }
+    ];
+
+    // Load or Initialize State
+    function loadStore(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+    function saveStore(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    let config = loadStore("sv_config", DEFAULT_CONFIG);
+    let products = loadStore("sv_products", DEFAULT_PRODUCTS);
+    let users = loadStore("sv_users", DEFAULT_USERS);
+    let currentUserId = localStorage.getItem("sv_current_user") || "";
+    let cart = loadStore("sv_cart", []);
+    let wishlist = loadStore("sv_wishlist", [102]);
+    let recentlyViewed = loadStore("sv_recent", [101, 103]);
+    let orders = loadStore("sv_orders", DEFAULT_ORDERS);
+    let coupons = loadStore("sv_coupons", DEFAULT_COUPONS);
+    let reviews = loadStore("sv_reviews", DEFAULT_REVIEWS);
+    let notifs = loadStore("sv_notifs", DEFAULT_NOTIFS);
+    let tickets = loadStore("sv_tickets", []);
+
+    let activeCouponCode = "";
+    let selectedProductId = products[0]?.id || 101;
+    let selectedPaymentMethod = "UPI";
+    let adminUnlocked = false;
+    let selectedCheckoutAddressIdx = -1;
+
+    /* =========================================================================
+       2. HELPERS & NAVIGATION
+       ========================================================================= */
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2300);
+    }
+
+    function applyBranding() {
+      document.title = `${config.storeName} — Online Shopping Store`;
+      document.getElementById("brandLogo").innerHTML = `🛍️ <span>${config.storeName}</span>`;
+      document.getElementById("footerBrand").textContent = `${config.storeName} India`;
+      document.getElementById("displayUpiId").textContent = config.upiId;
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      localStorage.setItem("sv_theme", next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
+    }
+    (function initTheme() {
+      const saved = localStorage.getItem("sv_theme") || "light";
+      document.documentElement.setAttribute("data-theme", saved);
+      document.getElementById("themeBtn").textContent = saved === "dark" ? "☀️" : "🌙";
+    })();
+
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".sub-nav button, .mobile-bar button").forEach(b => b.classList.remove("active"));
+      const subBtn = document.getElementById(`nav-${viewName}`);
+      if (subBtn) subBtn.classList.add("active");
+      const mobBtn = document.getElementById(`m-${viewName}`);
+      if (mobBtn) mobBtn.classList.add("active");
+
+      document.getElementById("notifPop").classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (viewName === "home") renderHome();
+      if (viewName === "shop") renderShop();
+      if (viewName === "wishlist") renderWishlist();
+      if (viewName === "cart") renderCart();
+      if (viewName === "checkout") renderCheckout();
+      if (viewName === "account") renderAccount();
+      if (viewName === "track") renderTracking();
+      if (viewName === "admin") renderAdmin();
+    }
+
+    function updateHeaderBadges() {
+      const cartQty = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartCount").textContent = cartQty;
+      document.getElementById("wishCount").textContent = wishlist.length;
+      const unread = notifs.filter(n => !n.read).length;
+      document.getElementById("notifCount").textContent = unread;
+
+      const user = users.find(u => u.id === currentUserId);
+      document.getElementById("userNavBtn").textContent = user ? `👤 ${user.name.split(" ")[0]}` : "👤 Login";
+    }
+
+    /* =========================================================================
+       3. NOTIFICATIONS
+       ========================================================================= */
+    function toggleNotif() {
+      const pop = document.getElementById("notifPop");
+      pop.classList.toggle("open");
+      renderNotifs();
+    }
+    function renderNotifs() {
+      const list = document.getElementById("notifList");
+      if (!notifs.length) {
+        list.innerHTML = `<p style="color:var(--muted);padding:12px 0;">No notifications.</p>`;
+        return;
+      }
+      list.innerHTML = notifs.map(n => `
+        <div style="padding:8px 0;border-bottom:1px solid var(--border);">
+          <div style="font-weight:700;">${n.title} <small style="color:var(--muted);font-weight:400;">(${n.time})</small></div>
+          <div style="color:var(--muted);font-size:12px;">${n.text}</div>
+        </div>
+      `).join("");
+    }
+    function markAllNotifsRead() {
+      notifs.forEach(n => n.read = true);
+      saveStore("sv_notifs", notifs);
+      updateHeaderBadges();
+      renderNotifs();
+    }
+    function pushNotif(title, text) {
+      notifs.unshift({ id: Date.now(), title, text, time: "Just now", read: false });
+      saveStore("sv_notifs", notifs);
+      updateHeaderBadges();
+    }
+
+    /* =========================================================================
+       4. PRODUCT CARD & HOME / SHOP / DETAILS
+       ========================================================================= */
+    function productCardHTML(p) {
+      const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+      const isWished = wishlist.includes(p.id);
+      const outOfStock = p.stock <= 0;
+      const visual = p.image
+        ? `<img src="${p.image}" alt="${p.name}" loading="lazy" />`
+        : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:${p.bg || '#f1f5f9'};font-size:62px;">${p.icon || '📦'}</div>`;
+
+      return `
+        <div class="p-card">
+          <div class="p-media" onclick="openProductDetails(${p.id})">
+            ${visual}
+            <span class="p-tag">${off}% OFF</span>
+            ${p.badge ? `<span class="p-ribbon">${p.badge}</span>` : ""}
+            <button class="wish-btn" onclick="event.stopPropagation();toggleWishlist(${p.id})" title="Wishlist">
+              ${isWished ? "❤️" : "🤍"}
+            </button>
+          </div>
+          <div class="p-body">
+            <div class="p-cat">${p.category} ${outOfStock ? '• <span style="color:var(--danger)">Out of Stock</span>' : ''}</div>
+            <div class="p-title" onclick="openProductDetails(${p.id})">${p.name}</div>
+            <div class="p-meta">${p.rating} ★ (${p.reviewsCount || 0})</div>
+            <div class="p-price-row">
+              <span class="p-price">₹${p.price}</span>
+              <span class="p-mrp">₹${p.mrp}</span>
+            </div>
+            <div class="p-btns">
+              <button class="btn btn-outline" onclick="addToCart(${p.id})" ${outOfStock ? "disabled" : ""}>+ Cart</button>
+              <button class="btn btn-primary" onclick="buyNow(${p.id})" ${outOfStock ? "disabled" : ""}>Buy Now</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      const flash = products.filter(p => p.badge === "Flash Sale").slice(0, 4);
+      const best = products.filter(p => p.badge === "Best Seller").slice(0, 4);
+      const arrivals = products.filter(p => p.badge === "New Arrival").slice(0, 4);
+
+      document.getElementById("homeFlashGrid").innerHTML = (flash.length ? flash : products.slice(0, 4)).map(productCardHTML).join("");
+      document.getElementById("homeBestGrid").innerHTML = (best.length ? best : products.slice(0, 4)).map(productCardHTML).join("");
+      document.getElementById("homeNewGrid").innerHTML = (arrivals.length ? arrivals : products.slice(-4)).map(productCardHTML).join("");
+
+      const recentProds = recentlyViewed.map(id => products.find(p => p.id === id)).filter(Boolean).slice(0, 4);
+      const recSec = document.getElementById("recentSection");
+      if (recentProds.length) {
+        recSec.style.display = "block";
+        document.getElementById("homeRecentGrid").innerHTML = recentProds.map(productCardHTML).join("");
+      } else {
+        recSec.style.display = "none";
+      }
+    }
+
+    function openShopWithFilter(cat) {
+      document.getElementById("filterCat").value = cat;
+      document.getElementById("filterTag").value = "All";
+      switchView("shop");
+    }
+
+    function openShopWithTag(tag) {
+      document.getElementById("filterCat").value = "All";
+      document.getElementById("filterTag").value = tag;
+      switchView("shop");
+    }
+
+    function handleSearchInput() {
+      if (!document.getElementById("view-shop").classList.contains("active")) {
+        switchView("shop");
+      } else {
+        renderShop();
+      }
+    }
+
+    function renderShop() {
+      const q = document.getElementById("globalSearch").value.trim().toLowerCase();
+      const cat = document.getElementById("filterCat").value;
+      const priceRange = document.getElementById("filterPrice").value;
+      const tag = document.getElementById("filterTag").value;
+      const sort = document.getElementById("sortOrder").value;
+      const inStockOnly = document.getElementById("filterStock").checked;
+
+      let list = products.filter(p => {
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q);
+        const matchCat = cat === "All" || p.category === cat;
+        const matchTag = tag === "All" || p.badge === tag;
+        const matchStock = !inStockOnly || p.stock > 0;
+        let matchPrice = true;
+        if (priceRange === "under500") matchPrice = p.price < 500;
+        else if (priceRange === "500to1500") matchPrice = p.price >= 500 && p.price <= 1500;
+        else if (priceRange === "above1500") matchPrice = p.price > 1500;
+        return matchQ && matchCat && matchTag && matchStock && matchPrice;
+      });
+
+      if (sort === "lowHigh") list.sort((a, b) => a.price - b.price);
+      else if (sort === "highLow") list.sort((a, b) => b.price - a.price);
+      else if (sort === "rating") list.sort((a, b) => b.rating - a.rating);
+
+      document.getElementById("shopTitle").textContent = cat === "All" ? "All Products" : `${cat} Store`;
+      document.getElementById("shopResultCount").textContent = `${list.length} product(s) found`;
+      document.getElementById("shopGrid").innerHTML = list.length
+        ? list.map(productCardHTML).join("")
+        : `<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:30px;">No matching products found. Try clearing filters.</p>`;
+    }
+
+    function openProductDetails(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      selectedProductId = id;
+
+      // Track Recently Viewed
+      recentlyViewed = [id, ...recentlyViewed.filter(x => x !== id)].slice(0, 6);
+      saveStore("sv_recent", recentlyViewed);
+
+      const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+      const isWished = wishlist.includes(p.id);
+      const visual = p.image
+        ? `<img src="${p.image}" alt="${p.name}" />`
+        : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:${p.bg || '#f1f5f9'};font-size:110px;">${p.icon || '📦'}</div>`;
+
+      document.getElementById("productDetailContainer").innerHTML = `
+        <div class="pd-grid">
+          <div class="pd-img-box">${visual}</div>
+          <div>
+            <span class="pill pill-blue">${p.category}</span>
+            ${p.badge ? `<span class="pill pill-orange" style="margin-left:6px;">${p.badge}</span>` : ""}
+            <h1 style="font-size:24px;margin:10px 0 6px;">${p.name}</h1>
+            <div style="color:var(--warning);font-weight:700;font-size:14px;margin-bottom:12px;">
+              ${p.rating} ★ (${p.reviewsCount || 0} Verified Ratings)
+            </div>
+            <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px;">
+              <span style="font-size:28px;font-weight:800;">₹${p.price}</span>
+              <span style="font-size:16px;color:var(--muted);text-decoration:line-through;">₹${p.mrp}</span>
+              <span class="pill pill-green">${off}% OFF</span>
+            </div>
+            <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">${p.description}</p>
+            <p style="font-size:13px;margin-bottom:16px;">
+              Availability: <strong style="color:${p.stock > 0 ? 'var(--success)' : 'var(--danger)'};">
+                ${p.stock > 0 ? `In Stock (${p.stock} units left)` : 'Out of Stock'}
+              </strong>
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-outline" onclick="addToCart(${p.id})" ${p.stock <= 0 ? "disabled" : ""}>🛒 Add to Cart</button>
+              <button class="btn btn-primary" onclick="buyNow(${p.id})" ${p.stock <= 0 ? "disabled" : ""}>⚡ Buy Now</button>
+              <button class="btn btn-outline" onclick="toggleWishlist(${p.id});openProductDetails(${p.id});">
+                ${isWished ? "❤️ Saved" : "🤍 Wishlist"}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      renderProductReviews(id);
+
+      const related = products.filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
+      document.getElementById("relatedGrid").innerHTML = (related.length ? related : products.filter(x => x.id !== p.id).slice(0, 4)).map(productCardHTML).join("");
+
+      switchView("product");
+    }
+
+    function renderProductReviews(id) {
+      const list = reviews[id] || [];
+      const box = document.getElementById("productReviewsList");
+      if (!list.length) {
+        box.innerHTML = `<p style="font-size:13px;color:var(--muted);">No reviews yet. Be the first to review this product!</p>`;
+        return;
+      }
+      box.innerHTML = list.map(r => `
+        <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;font-size:13px;">
+            <strong>${r.user} <span style="color:var(--warning);margin-left:6px;">${"★".repeat(r.rating)}</span></strong>
+            <span style="color:var(--muted);font-size:12px;">${r.date}</span>
+          </div>
+          <p style="font-size:13px;margin-top:4px;">${r.comment}</p>
+        </div>
+      `).join("");
+    }
+
+    function submitReview() {
+      const name = document.getElementById("revName").value.trim() || "Verified Buyer";
+      const rating = parseInt(document.getElementById("revRating").value, 10);
+      const comment = document.getElementById("revComment").value.trim();
+      if (!comment) return showToast("Please write a review comment!");
+
+      if (!reviews[selectedProductId]) reviews[selectedProductId] = [];
+      reviews[selectedProductId].unshift({
+        user: name,
+        rating,
+        comment,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveStore("sv_reviews", reviews);
+
+      const prod = products.find(p => p.id === selectedProductId);
+      if (prod) {
+        prod.reviewsCount = (prod.reviewsCount || 0) + 1;
+        saveStore("sv_products", products);
+      }
+      document.getElementById("revComment").value = "";
+      showToast("Review submitted!");
+      openProductDetails(selectedProductId);
+    }
+
+    /* =========================================================================
+       5. WISHLIST, CART & BILLING CALCULATIONS
+       ========================================================================= */
+    function toggleWishlist(id) {
+      if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(x => x !== id);
+        showToast("Removed from Wishlist");
+      } else {
+        wishlist.push(id);
+        showToast("Saved to Wishlist ❤️");
+      }
+      saveStore("sv_wishlist", wishlist);
+      updateHeaderBadges();
+      if (document.getElementById("view-home").classList.contains("active")) renderHome();
+      if (document.getElementById("view-shop").classList.contains("active")) renderShop();
+      if (document.getElementById("view-wishlist").classList.contains("active")) renderWishlist();
+    }
+
+    function renderWishlist() {
+      const items = wishlist.map(id => products.find(p => p.id === id)).filter(Boolean);
+      document.getElementById("wishlistGrid").innerHTML = items.length
+        ? items.map(productCardHTML).join("")
+        : `<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:30px;">Your wishlist is empty.</p>`;
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod || prod.stock <= 0) return showToast("Product out of stock!");
+      const found = cart.find(c => c.id === id);
+      if (found) {
+        if (found.qty + 1 > prod.stock) return showToast("Max available stock reached!");
+        found.qty += 1;
+      } else {
+        cart.push({ id, qty: 1 });
+      }
+      saveStore("sv_cart", cart);
+      updateHeaderBadges();
+      showToast("Added to Cart 🛒");
+    }
+
+    function buyNow(id) {
+      addToCart(id);
+      switchView("checkout");
+    }
+
+    function updateCartQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      const prod = products.find(p => p.id === id);
+      if (!item || !prod) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      } else if (item.qty > prod.stock) {
+        item.qty = prod.stock;
+        showToast("Max stock limit reached");
+      }
+      saveStore("sv_cart", cart);
+      updateHeaderBadges();
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      saveStore("sv_cart", cart);
+      updateHeaderBadges();
+      renderCart();
+    }
+
+    function calculateBill() {
+      let subtotal = 0;
+      const detailedItems = [];
+      cart.forEach(item => {
+        const p = products.find(x => x.id === item.id);
+        if (p) {
+          subtotal += p.price * item.qty;
+          detailedItems.push({ ...p, qty: item.qty });
+        }
+      });
+
+      let discount = 0;
+      const cp = coupons.find(c => c.code === activeCouponCode && c.active);
+      if (cp && subtotal >= cp.minOrder) {
+        discount = cp.type === "percent" ? Math.round((subtotal * cp.value) / 100) : cp.value;
+      } else if (activeCouponCode) {
+        activeCouponCode = "";
+      }
+
+      const taxable = Math.max(0, subtotal - discount);
+      const gst = Math.round((taxable * config.gstPercent) / 100);
+      const delivery = (taxable === 0 || taxable >= config.freeDeliveryAbove) ? 0 : config.deliveryCharge;
+      const total = taxable + gst + delivery;
+
+      return { detailedItems, subtotal, discount, gst, delivery, total };
+    }
+
+    function applyCartCoupon() {
+      const code = document.getElementById("cartCouponInput").value.trim().toUpperCase();
+      const { subtotal } = calculateBill();
+      const cp = coupons.find(c => c.code === code && c.active);
+      if (!cp) return showToast("Invalid or expired coupon!");
+      if (subtotal < cp.minOrder) return showToast(`Minimum order ₹${cp.minOrder} required!`);
+      activeCouponCode = code;
+      showToast(`Coupon ${code} applied!`);
+      renderCart();
+    }
+
+    function renderCart() {
+      const { detailedItems, subtotal, discount, gst, delivery, total } = calculateBill();
+      const box = document.getElementById("cartItemsList");
+
+      if (!detailedItems.length) {
+        box.innerHTML = `<p style="color:var(--muted);padding:24px 0;text-align:center;">Your cart is empty. Start shopping!</p>`;
+      } else {
+        box.innerHTML = detailedItems.map(item => `
+          <div class="cart-row">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="font-size:13px;color:var(--muted);">₹${item.price} &times; ${item.qty} = <strong>₹${item.price * item.qty}</strong></div>
+            </div>
+            <div class="qty-ctrl">
+              <button onclick="updateCartQty(${item.id}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button onclick="updateCartQty(${item.id}, 1)">+</button>
+              <button onclick="removeFromCart(${item.id})" style="color:var(--danger);margin-left:6px;">🗑</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const activeCps = coupons.filter(c => c.active).map(c => `<strong>${c.code}</strong> (${c.type === 'percent' ? c.value + '%' : '₹' + c.value} off on ₹${c.minOrder}+)`).join(" • ");
+      document.getElementById("availableCouponsHint").innerHTML = activeCps ? `Available: ${activeCps}` : "";
+
+      document.getElementById("cSubtotal").textContent = `₹${subtotal}`;
+      document.getElementById("cDiscount").textContent = `-₹${discount}`;
+      document.getElementById("cDelivery").textContent = delivery === 0 ? "FREE" : `₹${delivery}`;
+      document.getElementById("cGstRate").textContent = config.gstPercent;
+      document.getElementById("cGst").textContent = `₹${gst}`;
+      document.getElementById("cGrandTotal").textContent = `₹${total}`;
+    }
+
+    function proceedToCheckout() {
+      if (!cart.length) return showToast("Your cart is empty!");
+      switchView("checkout");
+    }
+
+    /* =========================================================================
+       6. CHECKOUT & PAYMENT GATEWAY FLOW
+       ========================================================================= */
+    function renderCheckout() {
+      const { detailedItems, subtotal, discount, gst, delivery, total } = calculateBill();
+      if (!detailedItems.length) {
+        switchView("cart");
+        return;
+      }
+
+      document.getElementById("chkItemsPreview").innerHTML = detailedItems.map(i => `
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+          <span>${i.name} (x${i.qty})</span>
+          <span>₹${i.price * i.qty}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("chkSub").textContent = `₹${subtotal}`;
+      document.getElementById("chkDisc").textContent = `-₹${discount}`;
+      document.getElementById("chkDel").textContent = delivery === 0 ? "FREE" : `₹${delivery}`;
+      document.getElementById("chkGst").textContent = `₹${gst}`;
+      document.getElementById("chkTotal").textContent = `₹${total}`;
+
+      const user = users.find(u => u.id === currentUserId);
+      const addrSel = document.getElementById("savedAddressSelector");
+      if (user && user.addresses && user.addresses.length) {
+        addrSel.innerHTML = `
+          <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;">Saved Addresses:</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${user.addresses.map((a, idx) => `
+              <button type="button" class="btn btn-outline btn-sm" onclick="fillSavedAddress(${idx})">
+                📍 ${a.city} (${a.pincode})
+              </button>
+            `).join("")}
+          </div>
+        `;
+        if (selectedCheckoutAddressIdx === -1) fillSavedAddress(0);
+      } else {
+        addrSel.innerHTML = "";
+        if (user) {
+          document.getElementById("chkName").value = user.name;
+          document.getElementById("chkPhone").value = user.phone;
+        }
+      }
+    }
+
+    function fillSavedAddress(idx) {
+      const user = users.find(u => u.id === currentUserId);
+      if (!user || !user.addresses[idx]) return;
+      selectedCheckoutAddressIdx = idx;
+      const a = user.addresses[idx];
+      document.getElementById("chkName").value = a.name;
+      document.getElementById("chkPhone").value = a.phone;
+      document.getElementById("chkCity").value = a.city;
+      document.getElementById("chkPincode").value = a.pincode;
+      document.getElementById("chkStreet").value = a.street;
+    }
+
+    function selectPayment(method) {
+      selectedPaymentMethod = method;
+      document.querySelectorAll(".pay-option").forEach(el => el.classList.remove("selected"));
+      document.getElementById(`payOpt-${method}`).classList.add("selected");
+    }
+
+    function triggerUpiApp(appName) {
+      const { total } = calculateBill();
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(config.upiId)}&pn=${encodeURIComponent(config.storeName)}&am=${total}&cu=INR&tn=${encodeURIComponent(appName + " Order")}`;
+      showToast(`Opening ${appName} for ₹${total}...`);
+      window.location.href = upiUrl;
+    }
+
+    function placeOrder() {
+      const name = document.getElementById("chkName").value.trim();
+      const phone = document.getElementById("chkPhone").value.trim();
+      const city = document.getElementById("chkCity").value.trim();
+      const pincode = document.getElementById("chkPincode").value.trim();
+      const street = document.getElementById("chkStreet").value.trim();
+
+      if (!name || !phone || !city || !pincode || !street) {
+        return showToast("Please fill complete delivery address!");
+      }
+
+      if (selectedPaymentMethod === "Card") {
+        const cNum = document.getElementById("cardNum").value.trim();
+        if (cNum.length < 12) return showToast("Enter valid 16-digit card number!");
+      }
+
+      const { detailedItems, subtotal, discount, gst, delivery, total } = calculateBill();
+      const orderId = "ORD-2026-" + Math.floor(1000 + Math.random() * 9000);
+
+      let payLabel = selectedPaymentMethod;
+      if (selectedPaymentMethod === "NetBanking") {
+        payLabel = `Net Banking (${document.getElementById("bankSelect").value})`;
+      } else if (selectedPaymentMethod === "UPI") {
+        const ref = document.getElementById("upiRefInput").value.trim();
+        payLabel = ref ? `UPI (Ref: ${ref})` : "UPI";
+      }
+
+      const newOrder = {
+        id: orderId,
+        userId: currentUserId || "GUEST",
+        customerName: name,
+        customerPhone: phone,
+        address: `${street}, ${city} - ${pincode}`,
+        items: detailedItems.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
+        subtotal,
+        discount,
+        couponCode: activeCouponCode,
+        gst,
+        delivery,
+        total,
+        paymentMethod: payLabel,
+        paymentStatus: selectedPaymentMethod === "COD" ? "Pending (COD)" : "Paid",
+        orderStatus: "Order Placed",
+        returnReason: "",
+        createdAt: new Date().toISOString().slice(0, 16).replace("T", " ")
+      };
+
+      // Deduct inventory stock
+      detailedItems.forEach(item => {
+        const p = products.find(x => x.id === item.id);
+        if (p) p.stock = Math.max(0, p.stock - item.qty);
+      });
+      saveStore("sv_products", products);
+
+      orders.unshift(newOrder);
+      saveStore("sv_orders", orders);
+
+      cart = [];
+      activeCouponCode = "";
+      saveStore("sv_cart", cart);
+      updateHeaderBadges();
+
+      pushNotif(`✅ Order ${orderId} Placed!`, `Total ₹${total} via ${payLabel}. Track anytime.`);
+      showToast(`Order ${orderId} Confirmed!`);
+
+      document.getElementById("trackInput").value = orderId;
+      switchView("track");
+    }
+
+    function sendOrderToWhatsApp() {
+      const name = document.getElementById("chkName").value.trim() || "Customer";
+      const phone = document.getElementById("chkPhone").value.trim() || "";
+      const city = document.getElementById("chkCity").value.trim() || "";
+      const pincode = document.getElementById("chkPincode").value.trim() || "";
+      const street = document.getElementById("chkStreet").value.trim() || "";
+      const { detailedItems, total } = calculateBill();
+
+      const lines = detailedItems.map((i, idx) => `${idx + 1}. ${i.name} x${i.qty} = ₹${i.price * i.qty}`).join("\n");
+      const text = `🛍️ *New Order - ${config.storeName}*\n\n${lines}\n\n*Grand Total (incl. GST): ₹${total}*\nPayment Mode: ${selectedPaymentMethod}\n\n*Delivery Details:*\n${name} (${phone})\n${street}, ${city} - ${pincode}`;
+      window.open(`https://wa.me/${config.whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    /* =========================================================================
+       7. AUTH, ACCOUNT, ADDRESSES, RETURNS & TRACKING
+       ========================================================================= */
+    function handleAccountNav() {
+      if (currentUserId) switchView("account");
+      else switchView("auth");
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById("tabLoginBtn").classList.toggle("active", tab === "login");
+      document.getElementById("tabSignupBtn").classList.toggle("active", tab === "signup");
+      document.getElementById("loginFormBox").style.display = tab === "login" ? "block" : "none";
+      document.getElementById("signupFormBox").style.display = tab === "signup" ? "block" : "none";
+    }
+
+    function handleLogin() {
+      const id = document.getElementById("loginId").value.trim().toLowerCase();
+      const pass = document.getElementById("loginPass").value;
+      const user = users.find(u => (u.email.toLowerCase() === id || u.phone === id) && u.password === pass);
+      if (!user) return showToast("Invalid credentials!");
+      currentUserId = user.id;
+      localStorage.setItem("sv_current_user", currentUserId);
+      updateHeaderBadges();
+      showToast(`Welcome, ${user.name}!`);
+      switchView("account");
+    }
+
+    function handleSignup() {
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const password = document.getElementById("regPass").value;
+      if (!name || !email || !phone || password.length < 4) {
+        return showToast("Please fill all details properly!");
+      }
+      if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+        return showToast("Email already registered!");
+      }
+      const newUser = { id: "U-" + Date.now(), name, email, phone, password, addresses: [] };
+      users.push(newUser);
+      saveStore("sv_users", users);
+      currentUserId = newUser.id;
+      localStorage.setItem("sv_current_user", currentUserId);
+      updateHeaderBadges();
+      showToast("Account created!");
+      switchView("account");
+    }
+
+    function handleLogout() {
+      currentUserId = "";
+      localStorage.removeItem("sv_current_user");
+      updateHeaderBadges();
+      showToast("Logged out");
+      switchView("home");
+    }
+
+    function switchAccountTab(tab, btn) {
+      document.querySelectorAll("#view-account .tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      ["orders", "addresses", "profile"].forEach(t => {
+        document.getElementById(`accTab-${t}`).style.display = t === tab ? "block" : "none";
+      });
+    }
+
+    function renderAccount() {
+      const user = users.find(u => u.id === currentUserId);
+      if (!user) {
+        switchView("auth");
+        return;
+      }
+      document.getElementById("accWelcome").textContent = `Hello, ${user.name}`;
+
+      // Orders Tab
+      const myOrders = orders.filter(o => o.userId === user.id || o.customerPhone === user.phone);
+      const ordBox = document.getElementById("accTab-orders");
+      ordBox.innerHTML = myOrders.length ? myOrders.map(o => `
+        <div style="border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div>
+              <strong>${o.id}</strong> &bull; <small style="color:var(--muted);">${o.createdAt}</small>
+            </div>
+            <div>
+              <span class="pill pill-blue">${o.orderStatus}</span>
+              <span class="pill ${o.paymentStatus === 'Paid' ? 'pill-green' : 'pill-orange'}">${o.paymentStatus}</span>
+            </div>
+          </div>
+          <div style="font-size:13px;margin-bottom:8px;">
+            ${o.items.map(i => `${i.name} (x${i.qty})`).join(", ")}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong>Total: ₹${o.total} (${o.paymentMethod})</strong>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-primary btn-sm" onclick="document.getElementById('trackInput').value='${o.id}';switchView('track');">Track Order</button>
+              ${o.orderStatus !== "Return Requested" && o.orderStatus !== "Refunded" ? `<button class="btn btn-outline btn-sm" onclick="requestOrderReturn('${o.id}')">Return / Refund</button>` : ""}
+            </div>
+          </div>
+        </div>
+      `).join("") : `<p style="color:var(--muted);">No orders placed yet.</p>`;
+
+      // Addresses Tab
+      const addrBox = document.getElementById("accTab-addresses");
+      addrBox.innerHTML = `
+        <div style="margin-bottom:16px;">
+          ${(user.addresses || []).map((a, idx) => `
+            <div style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <strong>${a.name} (${a.phone})</strong>
+                <p style="font-size:13px;color:var(--muted);">${a.street}, ${a.city} - ${a.pincode}</p>
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="deleteUserAddress(${idx})">Delete</button>
+            </div>
+          `).join("") || `<p style="color:var(--muted);font-size:13px;">No saved addresses.</p>`}
+        </div>
+        <h4 style="margin-bottom:10px;">+ Add New Delivery Address</h4>
+        <div class="form-grid">
+          <div class="field"><label>Name</label><input type="text" id="newAddrName" value="${user.name}" /></div>
+          <div class="field"><label>Phone</label><input type="tel" id="newAddrPhone" value="${user.phone}" /></div>
+          <div class="field"><label>City</label><input type="text" id="newAddrCity" placeholder="City" /></div>
+          <div class="field"><label>Pincode</label><input type="text" id="newAddrPin" placeholder="Pincode" /></div>
+        </div>
+        <div class="field"><label>Street Address</label><input type="text" id="newAddrStreet" placeholder="House no, colony, landmark" /></div>
+        <button class="btn btn-primary" onclick="addUserAddress()">Save Address</button>
+      `;
+
+      // Profile Tab
+      document.getElementById("accTab-profile").innerHTML = `
+        <div class="form-grid">
+          <div class="field"><label>Full Name</label><input type="text" id="profName" value="${user.name}" /></div>
+          <div class="field"><label>Email</label><input type="email" id="profEmail" value="${user.email}" disabled /></div>
+          <div class="field"><label>Mobile Number</label><input type="tel" id="profPhone" value="${user.phone}" /></div>
+        </div>
+        <button class="btn btn-primary" onclick="updateUserProfile()">Update Profile</button>
+      `;
+    }
+
+    function addUserAddress() {
+      const user = users.find(u => u.id === currentUserId);
+      const name = document.getElementById("newAddrName").value.trim();
+      const phone = document.getElementById("newAddrPhone").value.trim();
+      const city = document.getElementById("newAddrCity").value.trim();
+      const pincode = document.getElementById("newAddrPin").value.trim();
+      const street = document.getElementById("newAddrStreet").value.trim();
+      if (!name || !phone || !city || !pincode || !street) return showToast("Fill all address fields!");
+      user.addresses.push({ id: "A-" + Date.now(), name, phone, city, pincode, street });
+      saveStore("sv_users", users);
+      showToast("Address saved!");
+      renderAccount();
+    }
+
+    function deleteUserAddress(idx) {
+      const user = users.find(u => u.id === currentUserId);
+      user.addresses.splice(idx, 1);
+      saveStore("sv_users", users);
+      renderAccount();
+    }
+
+    function updateUserProfile() {
+      const user = users.find(u => u.id === currentUserId);
+      user.name = document.getElementById("profName").value.trim() || user.name;
+      user.phone = document.getElementById("profPhone").value.trim() || user.phone;
+      saveStore("sv_users", users);
+      updateHeaderBadges();
+      showToast("Profile updated!");
+    }
+
+    function requestOrderReturn(orderId) {
+      const ord = orders.find(o => o.id === orderId);
+      if (!ord) return;
+      const reason = prompt("Enter reason for Return / Refund (e.g., Size issue, Damaged item):");
+      if (!reason) return;
+      ord.orderStatus = "Return Requested";
+      ord.returnReason = reason;
+      saveStore("sv_orders", orders);
+      pushNotif(`🔄 Return Requested (${orderId})`, `Reason: ${reason}`);
+      showToast("Return & Refund request submitted!");
+      renderAccount();
+    }
+
+    function renderTracking() {
+      const input = document.getElementById("trackInput").value.trim().toUpperCase();
+      const targetId = input || (orders[0] ? orders[0].id : "");
+      if (!input && targetId) document.getElementById("trackInput").value = targetId;
+
+      const ord = orders.find(o => o.id.toUpperCase() === targetId);
+      const box = document.getElementById("trackResult");
+      if (!ord) {
+        box.innerHTML = `<p style="color:var(--danger);">Order ID not found. Try <strong>ORD-2026-1001</strong>.</p>`;
+        return;
+      }
+
+      const stages = ["Order Placed", "Confirmed", "Shipped", "Out for Delivery", "Delivered"];
+      let currentIdx = stages.indexOf(ord.orderStatus);
+      if (currentIdx === -1) currentIdx = 2;
+
+      box.innerHTML = `
+        <div style="border:1px solid var(--border);border-radius:12px;padding:16px;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h3>Order ${ord.id}</h3>
+              <p style="font-size:13px;color:var(--muted);">Customer: ${ord.customerName} &bull; ${ord.address}</p>
+            </div>
+            <div>
+              <span class="pill pill-blue">${ord.orderStatus}</span>
+              <span class="pill pill-green">₹${ord.total}</span>
+            </div>
+          </div>
+
+          <div class="track-steps">
+            ${stages.map((st, idx) => `
+              <div class="t-step ${idx <= currentIdx ? 'done' : ''}">
+                ${idx <= currentIdx ? '✅' : '⏳'}<br/>${st}
+              </div>
+            `).join("")}
+          </div>
+
+          ${ord.returnReason ? `<p style="color:var(--accent);font-size:13px;margin-bottom:8px;">Return Note: ${ord.returnReason}</p>` : ""}
+
+          <div style="font-size:13px;border-top:1px solid var(--border);padding-top:10px;">
+            <strong>Items:</strong> ${ord.items.map(i => `${i.name} (x${i.qty})`).join(", ")}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       8. INFO, SUPPORT, RETURNS & LEGAL PAGES
+       ========================================================================= */
+    function openInfoTab(tab) {
+      switchView("info");
+      document.querySelectorAll("#view-info .tab-btn").forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById(`infoBtn-${tab}`);
+      if (btn) btn.classList.add("active");
+
+      const box = document.getElementById("infoContent");
+      if (tab === "about") {
+        box.innerHTML = `
+          <h2 style="margin-bottom:10px;">About ${config.storeName}</h2>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:12px;">
+            ${config.storeName} is a modern Indian e-commerce storefront built for fast, transparent, and mobile-first online shopping across Electronics, Fashion, Footwear, Accessories, and Digital Creator assets.
+          </p>
+          <p style="font-size:14px;color:var(--muted);">
+            Every order comes with clear GST invoicing, real-time order tracking, multi-mode payments (UPI, Cards, Net Banking, COD), and responsive customer support.
+          </p>
+        `;
+      } else if (tab === "support") {
+        box.innerHTML = `
+          <h2 style="margin-bottom:10px;">Customer Support, Contact &amp; Return System</h2>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">
+            Need help with delivery, payment, or a 7-day return/refund? Raise a support ticket below or message us directly on WhatsApp.
+          </p>
+          <div class="form-grid">
+            <div class="field"><label>Your Name *</label><input type="text" id="supName" placeholder="Full Name" /></div>
+            <div class="field"><label>Order ID (Optional)</label><input type="text" id="supOrder" placeholder="ORD-2026-XXXX" /></div>
+          </div>
+          <div class="field"><label>Issue Type</label>
+            <select id="supType">
+              <option value="Return / Refund Request">Return / Refund Request</option>
+              <option value="Order Delivery Delay">Order Delivery Delay</option>
+              <option value="Payment / Billing Query">Payment / Billing Query</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+          <div class="field"><label>Describe Your Issue *</label><textarea id="supMsg" rows="3" placeholder="Write details here..."></textarea></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="submitSupportTicket()">Submit Support Ticket</button>
+            <a class="btn btn-success" href="https://wa.me/${config.whatsapp}" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+          </div>
+        `;
+      } else if (tab === "privacy") {
+        box.innerHTML = `
+          <h2 style="margin-bottom:10px;">Privacy Policy</h2>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:10px;">
+            We respect your privacy. Customer details such as name, phone number, and shipping address are used strictly to fulfill orders, generate GST bills, and provide order tracking updates.
+          </p>
+          <p style="font-size:14px;color:var(--muted);">
+            We do not sell or share personal customer information with unauthorized third parties. Payment transactions are processed securely through encrypted UPI and payment gateway channels.
+          </p>
+        `;
+      } else if (tab === "terms") {
+        box.innerHTML = `
+          <h2 style="margin-bottom:10px;">Terms &amp; Conditions</h2>
+          <ul style="font-size:14px;color:var(--muted);padding-left:18px;">
+            <li style="margin-bottom:6px;">All product prices are displayed in Indian Rupees (INR) with applicable GST calculated transparently at checkout.</li>
+            <li style="margin-bottom:6px;">Physical products are eligible for return or replacement within 7 days of delivery if unused and in original packaging.</li>
+            <li style="margin-bottom:6px;">Digital download packs are non-refundable once delivered.</li>
+            <li>Cash on Delivery (COD) orders may require phone confirmation prior to dispatch.</li>
+          </ul>
+        `;
+      }
+    }
+
+    function submitSupportTicket() {
+      const name = document.getElementById("supName").value.trim();
+      const orderId = document.getElementById("supOrder").value.trim();
+      const type = document.getElementById("supType").value;
+      const msg = document.getElementById("supMsg").value.trim();
+      if (!name || !msg) return showToast("Enter name and issue description!");
+      tickets.unshift({ id: "TKT-" + Date.now(), name, orderId, type, msg, status: "Open" });
+      saveStore("sv_tickets", tickets);
+      showToast("Support ticket submitted! We will reply shortly.");
+      document.getElementById("supMsg").value = "";
+    }
+
+    /* =========================================================================
+       9. ADMIN DASHBOARD (CRUD, INVENTORY, ORDERS, CUSTOMERS, COUPONS, REPORTS)
+       ========================================================================= */
+    function unlockAdmin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin !== config.adminPin) return showToast("Incorrect Admin PIN!");
+      adminUnlocked = true;
+      renderAdmin();
+    }
+    function lockAdmin() {
+      adminUnlocked = false;
+      renderAdmin();
+    }
+
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll("#adminDashboardContent .tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      ["products", "orders", "customers", "discounts", "reports", "settings"].forEach(t => {
+        document.getElementById(`adminTab-${t}`).style.display = t === tab ? "block" : "none";
+      });
+    }
+
+    function renderAdmin() {
+      document.getElementById("adminLockBox").style.display = adminUnlocked ? "none" : "block";
+      document.getElementById("adminDashboardContent").style.display = adminUnlocked ? "block" : "none";
+      if (!adminUnlocked) return;
+
+      const totalSales = orders.reduce((s, o) => s + o.total, 0);
+      const lowStockCount = products.filter(p => p.stock <= 5).length;
+
+      document.getElementById("adminKpis").innerHTML = `
+        <div class="kpi-card"><small>Total Sales</small><h3>₹${totalSales.toLocaleString("en-IN")}</h3></div>
+        <div class="kpi-card"><small>Total Orders</small><h3>${orders.length}</h3></div>
+        <div class="kpi-card"><small>Total Customers</small><h3>${users.length}</h3></div>
+        <div class="kpi-card"><small>Total Products</small><h3>${products.length} <small style="color:var(--danger);">(${lowStockCount} low)</small></h3></div>
+      `;
+
+      renderAdminProducts();
+      renderAdminOrders();
+      renderAdminCustomers();
+      renderAdminDiscounts();
+      renderAdminReports();
+      renderAdminSettings();
+    }
+
+    function renderAdminProducts() {
+      document.getElementById("adminTab-products").innerHTML = `
+        <div class="panel">
+          <h3 style="margin-bottom:12px;">+ Add / Edit Product</h3>
+          <input type="hidden" id="admEditId" value="" />
+          <div class="form-grid">
+            <div class="field"><label>Product Name *</label><input type="text" id="admPName" placeholder="e.g. Wireless Neckband" /></div>
+            <div class="field"><label>Category</label>
+              <select id="admPCat">
+                <option value="Electronics">Electronics</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Shoes">Shoes</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Digital">Digital</option>
+              </select>
+            </div>
+            <div class="field"><label>Selling Price (₹) *</label><input type="number" id="admPPrice" placeholder="799" /></div>
+            <div class="field"><label>MRP (₹) *</label><input type="number" id="admPMrp" placeholder="1999" /></div>
+            <div class="field"><label>Stock Quantity *</label><input type="number" id="admPStock" value="20" /></div>
+            <div class="field"><label>Highlight Tag</label>
+              <select id="admPBadge">
+                <option value="">None</option>
+                <option value="Flash Sale">Flash Sale</option>
+                <option value="Best Seller">Best Seller</option>
+                <option value="New Arrival">New Arrival</option>
+              </select>
+            </div>
+            <div class="field"><label>Image URL (Optional)</label><input type="text" id="admPImg" placeholder="https://..." /></div>
+            <div class="field"><label>Icon Emoji (If no image)</label><input type="text" id="admPIcon" value="📦" /></div>
+          </div>
+          <div class="field"><label>Description</label><input type="text" id="admPDesc" placeholder="Short product specs & highlights" /></div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary" onclick="saveAdminProduct()">Save Product</button>
+            <button class="btn btn-outline" onclick="clearAdminProductForm()">Reset Form</button>
+          </div>
+        </div>
+
+        <div class="panel table-wrap">
+          <h3 style="margin-bottom:10px;">Inventory &amp; Catalog Management</h3>
+          <table>
+            <thead>
+              <tr><th>Product</th><th>Category</th><th>Price / MRP</th><th>Inventory Stock</th><th>Tag</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              ${products.map(p => `
+                <tr>
+                  <td><strong>${p.icon || '📦'} ${p.name}</strong></td>
+                  <td>${p.category}</td>
+                  <td>₹${p.price} <small style="color:var(--muted);text-decoration:line-through;">₹${p.mrp}</small></td>
+                  <td>
+                    <button class="btn btn-outline btn-sm" onclick="adjustStock(${p.id}, -1)">-</button>
+                    <strong style="margin:0 6px;color:${p.stock <= 5 ? 'var(--danger)' : 'inherit'};">${p.stock}</strong>
+                    <button class="btn btn-outline btn-sm" onclick="adjustStock(${p.id}, 1)">+</button>
+                  </td>
+                  <td>${p.badge || '-'}</td>
+                  <td>
+                    <button class="btn btn-outline btn-sm" onclick="editAdminProduct(${p.id})">Edit</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteAdminProduct(${p.id})">Delete</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function saveAdminProduct() {
+      const editId = document.getElementById("admEditId").value;
+      const name = document.getElementById("admPName").value.trim();
+      const category = document.getElementById("admPCat").value;
+      const price = parseFloat(document.getElementById("admPPrice").value);
+      const mrp = parseFloat(document.getElementById("admPMrp").value) || price;
+      const stock = parseInt(document.getElementById("admPStock").value, 10) || 0;
+      const badge = document.getElementById("admPBadge").value;
+      const image = document.getElementById("admPImg").value.trim();
+      const icon = document.getElementById("admPIcon").value.trim() || "📦";
+      const description = document.getElementById("admPDesc").value.trim() || "Quality assured product.";
+
+      if (!name || !price) return showToast("Product name and price required!");
+
+      if (editId) {
+        const idx = products.findIndex(p => p.id === parseInt(editId, 10));
+        if (idx > -1) {
+          products[idx] = { ...products[idx], name, category, price, mrp, stock, badge, image, icon, description };
+        }
+        showToast("Product updated!");
+      } else {
+        products.unshift({
+          id: Date.now(),
+          name,
+          category,
+          price,
+          mrp,
+          stock,
+          rating: 4.7,
+          reviewsCount: 1,
+          badge,
+          description,
+          image,
+          icon,
+          bg: "#e0f2fe"
+        });
+        showToast("New product added!");
+      }
+      saveStore("sv_products", products);
+      renderAdmin();
+    }
+
+    function editAdminProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("admEditId").value = p.id;
+      document.getElementById("admPName").value = p.name;
+      document.getElementById("admPCat").value = p.category;
+      document.getElementById("admPPrice").value = p.price;
+      document.getElementById("admPMrp").value = p.mrp;
+      document.getElementById("admPStock").value = p.stock;
+      document.getElementById("admPBadge").value = p.badge || "";
+      document.getElementById("admPImg").value = p.image || "";
+      document.getElementById("admPIcon").value = p.icon || "📦";
+      document.getElementById("admPDesc").value = p.description || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearAdminProductForm() {
+      document.getElementById("admEditId").value = "";
+      document.getElementById("admPName").value = "";
+      document.getElementById("admPPrice").value = "";
+      document.getElementById("admPMrp").value = "";
+      document.getElementById("admPStock").value = 20;
+      document.getElementById("admPImg").value = "";
+      document.getElementById("admPDesc").value = "";
+    }
+
+    function deleteAdminProduct(id) {
+      products = products.filter(p => p.id !== id);
+      saveStore("sv_products", products);
+      showToast("Product deleted");
+      renderAdmin();
+    }
+
+    function adjustStock(id, delta) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      p.stock = Math.max(0, p.stock + delta);
+      saveStore("sv_products", products);
+      renderAdmin();
+    }
+
+    function renderAdminOrders() {
+      document.getElementById("adminTab-orders").innerHTML = `
+        <div class="panel table-wrap">
+          <h3 style="margin-bottom:10px;">Manage Orders &amp; Payments</h3>
+          <table>
+            <thead>
+              <tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Payment</th><th>Order Status</th></tr>
+            </thead>
+            <tbody>
+              ${orders.map(o => `
+                <tr>
+                  <td><strong>${o.id}</strong><br/><small style="color:var(--muted);">${o.createdAt}</small></td>
+                  <td>${o.customerName}<br/><small style="color:var(--muted);">${o.customerPhone}</small></td>
+                  <td><strong>₹${o.total}</strong><br/><small>${o.paymentMethod}</small></td>
+                  <td>
+                    <select onchange="updateOrderPayment('${o.id}', this.value)" style="padding:5px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);">
+                      <option value="Paid" ${o.paymentStatus === 'Paid' ? 'selected' : ''}>Paid</option>
+                      <option value="Pending (COD)" ${o.paymentStatus === 'Pending (COD)' ? 'selected' : ''}>Pending (COD)</option>
+                      <option value="Refunded" ${o.paymentStatus === 'Refunded' ? 'selected' : ''}>Refunded</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select onchange="updateOrderStatus('${o.id}', this.value)" style="padding:5px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);">
+                      ${["Order Placed", "Confirmed", "Shipped", "Out for Delivery", "Delivered", "Return Requested", "Refunded"].map(st => `
+                        <option value="${st}" ${o.orderStatus === st ? 'selected' : ''}>${st}</option>
+                      `).join("")}
+                    </select>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function updateOrderStatus(id, status) {
+      const o = orders.find(x => x.id === id);
+      if (o) {
+        o.orderStatus = status;
+        saveStore("sv_orders", orders);
+        showToast(`${id} marked as ${status}`);
+      }
+    }
+
+    function updateOrderPayment(id, paySt) {
+      const o = orders.find(x => x.id === id);
+      if (o) {
+        o.paymentStatus = paySt;
+        saveStore("sv_orders", orders);
+        showToast(`Payment status updated`);
+      }
+    }
+
+    function renderAdminCustomers() {
+      document.getElementById("adminTab-customers").innerHTML = `
+        <div class="panel table-wrap">
+          <h3 style="margin-bottom:10px;">Registered Customers</h3>
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Total Spent</th></tr></thead>
+            <tbody>
+              ${users.map(u => {
+                const uOrders = orders.filter(o => o.userId === u.id || o.customerPhone === u.phone);
+                const spent = uOrders.reduce((s, o) => s + o.total, 0);
+                return `
+                  <tr>
+                    <td><strong>${u.name}</strong></td>
+                    <td>${u.email}</td>
+                    <td>${u.phone}</td>
+                    <td>${uOrders.length}</td>
+                    <td><strong>₹${spent}</strong></td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderAdminDiscounts() {
+      document.getElementById("adminTab-discounts").innerHTML = `
+        <div class="panel">
+          <h3 style="margin-bottom:10px;">Create Discount Coupon</h3>
+          <div class="form-grid">
+            <div class="field"><label>Coupon Code</label><input type="text" id="newCpCode" placeholder="MEGA20" style="text-transform:uppercase;" /></div>
+            <div class="field"><label>Discount Type</label>
+              <select id="newCpType">
+                <option value="percent">Percentage (%)</option>
+                <option value="flat">Flat Amount (₹)</option>
+              </select>
+            </div>
+            <div class="field"><label>Value (% or ₹)</label><input type="number" id="newCpVal" placeholder="20" /></div>
+            <div class="field"><label>Min Order (₹)</label><input type="number" id="newCpMin" placeholder="499" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="addAdminCoupon()">Add Coupon</button>
+        </div>
+
+        <div class="panel table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Discount</th><th>Min Order</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              ${coupons.map((c, idx) => `
+                <tr>
+                  <td><strong>${c.code}</strong></td>
+                  <td>${c.type === 'percent' ? c.value + '% OFF' : '₹' + c.value + ' OFF'}</td>
+                  <td>₹${c.minOrder}</td>
+                  <td><span class="pill ${c.active ? 'pill-green' : 'pill-red'}">${c.active ? 'Active' : 'Disabled'}</span></td>
+                  <td>
+                    <button class="btn btn-outline btn-sm" onclick="toggleCoupon(${idx})">Toggle</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteCoupon(${idx})">Delete</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function addAdminCoupon() {
+      const code = document.getElementById("newCpCode").value.trim().toUpperCase();
+      const type = document.getElementById("newCpType").value;
+      const value = parseFloat(document.getElementById("newCpVal").value);
+      const minOrder = parseFloat(document.getElementById("newCpMin").value) || 0;
+      if (!code || !value) return showToast("Enter coupon code and value!");
+      coupons.push({ code, type, value, minOrder, active: true });
+      saveStore("sv_coupons", coupons);
+      showToast("Coupon created!");
+      renderAdminDiscounts();
+    }
+
+    function toggleCoupon(idx) {
+      coupons[idx].active = !coupons[idx].active;
+      saveStore("sv_coupons", coupons);
+      renderAdminDiscounts();
+    }
+
+    function deleteCoupon(idx) {
+      coupons.splice(idx, 1);
+      saveStore("sv_coupons", coupons);
+      renderAdminDiscounts();
+    }
+
+    function renderAdminReports() {
+      const catSales = {};
+      orders.forEach(o => {
+        o.items.forEach(item => {
+          const prod = products.find(p => p.id === item.id);
+          const cat = prod ? prod.category : "Other";
+          catSales[cat] = (catSales[cat] || 0) + item.price * item.qty;
+        });
+      });
+      const maxVal = Math.max(1, ...Object.values(catSales));
+
+      document.getElementById("adminTab-reports").innerHTML = `
+        <div class="panel">
+          <h3 style="margin-bottom:12px;">Category-Wise Sales Report</h3>
+          ${Object.entries(catSales).map(([cat, amt]) => `
+            <div class="bar-row">
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <strong>${cat}</strong>
+                <span>₹${amt.toLocaleString("en-IN")}</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${Math.round((amt / maxVal) * 100)}%;"></div></div>
+            </div>
+          `).join("") || `<p style="color:var(--muted);">No sales data yet.</p>`}
+        </div>
+      `;
+    }
+
+    function renderAdminSettings() {
+      document.getElementById("adminTab-settings").innerHTML = `
+        <div class="panel">
+          <h3 style="margin-bottom:12px;">Store, Payment Gateway &amp; Tax Settings</h3>
+          <div class="form-grid">
+            <div class="field"><label>Store Name</label><input type="text" id="setStoreName" value="${config.storeName}" /></div>
+            <div class="field"><label>Owner WhatsApp (with 91)</label><input type="text" id="setWhatsapp" value="${config.whatsapp}" /></div>
+            <div class="field"><label>Merchant UPI ID</label><input type="text" id="setUpi" value="${config.upiId}" /></div>
+            <div class="field"><label>Razorpay Key ID (Optional)</label><input type="text" id="setRzp" value="${config.razorpayKey || ''}" placeholder="rzp_live_..." /></div>
+            <div class="field"><label>GST Percentage (%)</label><input type="number" id="setGst" value="${config.gstPercent}" /></div>
+            <div class="field"><label>Free Delivery Above (₹)</label><input type="number" id="setFreeDel" value="${config.freeDeliveryAbove}" /></div>
+            <div class="field"><label>Delivery Charge (₹)</label><input type="number" id="setDelFee" value="${config.deliveryCharge}" /></div>
+            <div class="field"><label>Admin Dashboard PIN</label><input type="text" id="setPin" value="${config.adminPin}" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="saveStoreSettings()">Save All Settings</button>
+        </div>
+      `;
+    }
+
+    function saveStoreSettings() {
+      config.storeName = document.getElementById("setStoreName").value.trim() || "ShopVerse";
+      config.whatsapp = document.getElementById("setWhatsapp").value.trim() || "919876543210";
+      config.upiId = document.getElementById("setUpi").value.trim() || "shopverse@upi";
+      config.razorpayKey = document.getElementById("setRzp").value.trim();
+      config.gstPercent = parseFloat(document.getElementById("setGst").value) || 0;
+      config.freeDeliveryAbove = parseFloat(document.getElementById("setFreeDel").value) || 0;
+      config.deliveryCharge = parseFloat(document.getElementById("setDelFee").value) || 0;
+      config.adminPin = document.getElementById("setPin").value.trim() || "1234";
+
+      saveStore("sv_config", config);
+      applyBranding();
+      showToast("Settings updated successfully!");
+    }
+
+    function exportSalesCSV() {
+      const headers = ["OrderID", "Date", "Customer", "Phone", "PaymentMethod", "PaymentStatus", "OrderStatus", "Subtotal", "Discount", "GST", "Delivery", "Total"];
+      const rows = orders.map(o => [
+        o.id, o.createdAt, `"${o.customerName}"`, o.customerPhone, `"${o.paymentMethod}"`,
+        o.paymentStatus, o.orderStatus, o.subtotal, o.discount, o.gst, o.delivery, o.total
+      ].join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${config.storeName}_Sales_Report.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* =========================================================================
+       10. FLASH SALE COUNTDOWN TIMER & INIT
+       ========================================================================= */
+    let flashSeconds = 5 * 3600 + 42 * 60 + 19;
+    setInterval(() => {
+      if (flashSeconds > 0) flashSeconds--;
+      const h = String(Math.floor(flashSeconds / 3600)).padStart(2, "0");
+      const m = String(Math.floor((flashSeconds % 3600) / 60)).padStart(2, "0");
+      const s = String(flashSeconds % 60).padStart(2, "0");
+      const el = document.getElementById("flashTimer");
+      if (el) el.textContent = `${h}:${m}:${s}`;
+    }, 1000);
+
+    applyBranding();
+    updateHeaderBadges();
+    renderHome();
+  </script>
+</body>
+</html>
